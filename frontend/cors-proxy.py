@@ -9,7 +9,8 @@ import json
 app = Flask(__name__)
 
 # EKS LoadBalancer endpoint
-EKS_ENDPOINT = "http://ad31829ed8a434db4b1a078eac5f0ac8-36229096.us-east-1.elb.amazonaws.com"
+#EKS_ENDPOINT = "http://ad31829ed8a434db4b1a078eac5f0ac8-36229096.us-east-1.elb.amazonaws.com"
+EKS_ENDPOINT = "http://localhost:3000"
 
 @app.route('/proxy/<path:path>', methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
 @app.route('/proxy/', methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
@@ -74,3 +75,8 @@ if __name__ == '__main__':
     print("Press Ctrl+C to stop")
 
     app.run(host='127.0.0.1', port=3030, debug=True)
+
+#njan add cheythath
+@app.route('/health', methods=['GET'])
+def health():
+    return {"status": "ok"}

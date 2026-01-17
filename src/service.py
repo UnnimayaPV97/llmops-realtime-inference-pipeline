@@ -99,6 +99,10 @@ class LLMInference:
         finally:
             GENERATION_LATENCY.observe(time.time() - start)
     
-    @bentoml.api(route="/health", input_spec=None, output_spec=None)
-    def health(self, **kwargs) -> dict:
+    # @bentoml.api(route="/health", input_spec=None, output_spec=None)
+    # def health(self, **kwargs) -> dict:
+    #     return {"status": "healthy", "model": self.model_name}
+
+    @bentoml.api(route="/health")
+    def health(self) -> dict:
         return {"status": "healthy", "model": self.model_name}
